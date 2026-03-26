@@ -1,0 +1,13 @@
+const fs = require('fs');
+const vm = require('vm');
+const d = fs.readFileSync('data.js', 'utf8');
+const a = fs.readFileSync('app.js', 'utf8').replace("document.addEventListener('DOMContentLoaded', init);", '');
+const ctx = vm.createContext({ document: { getElementById: () => ({ addEventListener: () => {}, value: '', querySelectorAll: () => [], querySelector: () => null, innerHTML: '', textContent: '', className: '', scrollIntoView: () => {}, appendChild: () => {} }), querySelector: () => null, querySelectorAll: () => [], createElement: () => ({ textContent: '', innerHTML: '' }), addEventListener: () => {} }, console, URL: { createObjectURL: () => '' }, Blob: function(){}, setTimeout, clearTimeout });
+vm.runInContext(d, ctx);
+vm.runInContext(a, ctx);
+const items = vm.runInContext('RAW_FILE_PATHS.map(parseFilePath)', ctx);
+const withNp = items.filter(i => i.newspaper);
+console.log('Parsed:', items.length, '| With newspaper:', withNp.length);
+const nps = [...new Set(items.map(i => i.newspaper).filter(Boolean))];
+console.log('Newspapers:', nps);
+items.filter(i => i.newspaper).slice(0, 10).forEach(i => console.log(JSON.stringify({ np: i.newspaper, date: i.dateStr, sup: i.supplement, title: i.title, author: i.author, page: i.page })));

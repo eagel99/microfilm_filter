@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ארכיון מיקרופילם - סינון וחיפוש</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1><span class="logo">🎞️</span> ארכיון מיקרופילם</h1>
+    <div class="header-actions">
+      <button id="sidebar-toggle">☰ סינון</button>
+      <button id="btn-export">📥 ייצוא CSV</button>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="layout">
+
+    <!-- Sidebar Filters -->
+    <aside class="sidebar">
+      <h2>סינון תוצאות</h2>
+
+      <div class="filter-group">
+        <label for="filter-keyword">🔍 חיפוש חופשי</label>
+        <input type="text" id="filter-keyword" placeholder="הקלד מילת חיפוש...">
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-newspaper">📰 עיתון</label>
+        <select id="filter-newspaper">
+          <option value="">הכל</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>📅 טווח תאריכים (שנת פרסום)</label>
+        <div class="date-range">
+          <input type="number" id="year-from" placeholder="משנה">
+          <span>עד</span>
+          <input type="number" id="year-to" placeholder="עד שנה">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-supplement">📑 מוסף / מדור</label>
+        <select id="filter-supplement">
+          <option value="">הכל</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-collection">📁 אוסף / תיקיה</label>
+        <select id="filter-collection">
+          <option value="">הכל</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-scan-year">🗓️ שנת סריקה</label>
+        <select id="filter-scan-year">
+          <option value="">הכל</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>📄 סוג קובץ</label>
+        <div class="checkbox-group" id="filter-filetypes"></div>
+      </div>
+
+      <div class="filter-actions">
+        <button class="btn-clear" id="btn-clear">🗑️ נקה סינון</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="toolbar">
+        <span id="results-count">0 תוצאות</span>
+        <div class="toolbar-right">
+          <select id="sort-select">
+            <option value="date-desc">תאריך (חדש → ישן)</option>
+            <option value="date-asc">תאריך (ישן → חדש)</option>
+            <option value="newspaper">עיתון</option>
+            <option value="title">כותרת</option>
+          </select>
+          <button class="view-btn active" data-view="grid" title="תצוגת רשת">▦</button>
+          <button class="view-btn" data-view="list" title="תצוגת רשימה">☰</button>
+        </div>
+      </div>
+
+      <div id="results-grid" class="results-container grid-view"></div>
+      <div id="pagination"></div>
+    </main>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
